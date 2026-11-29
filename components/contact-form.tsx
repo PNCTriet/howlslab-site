@@ -7,7 +7,9 @@ import { AppleButton } from "@/components/apple-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useLanguage } from "@/components/language-provider";
 import { site } from "@/lib/site";
+import { fill } from "@/lib/ui-copy";
 import type { ProjectStatus } from "@/lib/types";
 
 type ProjectOption = {
@@ -22,7 +24,26 @@ type Errors = Partial<Record<Field, string>>;
 const fieldClass =
   "h-12 rounded-[12px] border-border bg-background px-4 text-[17px] shadow-none md:text-[17px]";
 
+export function ContactIntro() {
+  const { ui } = useLanguage();
+  useEffect(() => {
+    document.title = ui.contactTitleBar;
+  }, [ui.contactTitleBar]);
+  return (
+    <>
+      <p className="text-center text-[14px] font-medium text-ink-secondary">{ui.contactEyebrow}</p>
+      <h1 className="mt-3 text-center text-[40px] font-semibold tracking-[-0.025em] text-foreground md:text-[56px]">
+        {ui.contactTitle}
+      </h1>
+      <p className="mx-auto mt-4 max-w-[36rem] text-center text-[17px] leading-[1.47] text-ink-secondary md:text-[19px]">
+        {fill(ui.contactIntro, { email: site.contactEmail })}
+      </p>
+    </>
+  );
+}
+
 export function ContactForm({ projects }: { projects: ProjectOption[] }) {
+  const { ui } = useLanguage();
   const params = useSearchParams();
   const requested = params.get("project") ?? "";
   const known = projects.some((project) => project.slug === requested);
@@ -51,13 +72,19 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
 
   function validate(): Errors {
     const next: Errors = {};
-    if (name.trim().length === 0) next.name = "Hãy nhập họ tên.";
+    if (name.trim().length === 0) next.name = "name";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = "Email chưa đúng định dạng.";
+      next.email = "email";
     }
-    if (message.trim().length === 0) next.message = "Hãy nhập lời nhắn.";
+    if (message.trim().length === 0) next.message = "message";
     return next;
   }
+
+  const errorText: Record<Field, string> = {
+    name: ui.nameError,
+    email: ui.emailError,
+    message: ui.messageError,
+  };
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,11 +103,11 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
       return;
     }
 
-    const subject = `Yêu cầu demo — ${selected?.title ?? "HOWL LAB"}`;
+    const subject = fill(ui.subject, { title: selected?.title ?? "HOWL LAB" });
     const body = [
-      `Họ tên: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      `Dự án: ${selected?.title ?? "Chưa chọn"}`,
+      `${ui.mailName}: ${name.trim()}`,
+      `${ui.mailEmail}: ${email.trim()}`,
+      `${ui.mailProject}: ${selected?.title ?? ui.mailNone}`,
       "",
       message.trim(),
     ].join("\n");
@@ -97,15 +124,14 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
           tabIndex={-1}
           className="text-[28px] font-semibold tracking-[-0.02em] text-foreground outline-none"
         >
-          Thư đã được soạn
+          {ui.draftedTitle}
         </h2>
         <p className="mt-4 text-[17px] leading-[1.47] text-ink-secondary">
-          Ứng dụng thư sẽ mở để gửi tới {site.contactEmail}. HOWL LAB không lưu biểu mẫu này
-          trên máy chủ.
+          {fill(ui.draftedBody, { email: site.contactEmail })}
         </p>
         <p className="mt-4 text-[17px]">
           <a className="text-link hover:underline" href={draftHref}>
-            Mở lại thư
+            {ui.reopen}
           </a>
         </p>
         <button
@@ -113,7 +139,7 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
           className="mt-8 text-[17px] text-link hover:underline"
           onClick={() => setDraftHref(null)}
         >
-          Soạn yêu cầu khác
+          {ui.another}
         </button>
       </div>
     );
@@ -123,8 +149,8 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
     <form className="mt-12 space-y-8" onSubmit={onSubmit} noValidate>
       <Field
         id={nameId}
-        label="Họ tên"
-        error={errors.name}
+        label={ui.name}
+        error={errors.name ? errorText.name : undefined}
       >
         <Input
           ref={nameRef}
@@ -139,7 +165,7 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
           required
         />
       </Field>
-      <Field id={emailId} label="Email" error={errors.email}>
+      <Field id={emailId} label={ui.email} error={errors.email ? errorText.email : undefined}>
         <Input
           ref={emailRef}
           id={emailId}
@@ -157,7 +183,7 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
       </Field>
       <div>
         <Label htmlFor={projectId} className="text-[14px] text-foreground">
-          Dự án
+          {ui.project}
         </Label>
         <div className="relative mt-2">
           <select
@@ -167,9 +193,9 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
             onChange={(event) => setProjectSlug(event.target.value)}
             className={`${fieldClass} w-full appearance-none pr-10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50`}
           >
-            <option value="">Chọn dự án, nếu có</option>
-            <ProjectOptions label="Đang chạy" projects={live} />
-            <ProjectOptions label="Đã cũ" projects={outdated} />
+            <option value="">{ui.projectPlaceholder}</option>
+            <ProjectOptions label={ui.statLive} projects={live} />
+            <ProjectOptions label={ui.statEarlier} projects={outdated} />
           </select>
           <ChevronDown
             className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted-foreground"
@@ -177,7 +203,7 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
           />
         </div>
       </div>
-      <Field id={messageId} label="Lời nhắn" error={errors.message}>
+      <Field id={messageId} label={ui.message} error={errors.message ? errorText.message : undefined}>
         <Textarea
           ref={messageRef}
           id={messageId}
@@ -196,10 +222,9 @@ export function ContactForm({ projects }: { projects: ProjectOption[] }) {
         </p>
       </Field>
       <div className="space-y-3">
-        <AppleButton type="submit">Gửi yêu cầu</AppleButton>
+        <AppleButton type="submit">{ui.submit}</AppleButton>
         <p className="text-[12px] leading-[1.4] text-muted-foreground">
-          Nút này chỉ mở email trên máy bạn, gửi tới {site.contactEmail}. Không có dữ liệu được
-          lưu trên máy chủ.
+          {fill(ui.formNote, { email: site.contactEmail })}
         </p>
       </div>
     </form>

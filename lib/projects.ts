@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
-import type { GalleryImage, Project, ProjectCardData, ProjectStatus } from "@/lib/types";
+import { projectEn } from "@/lib/project-en";
+import type { BilingualCard } from "@/lib/project-view";
+import type { GalleryImage, Project, ProjectStatus } from "@/lib/types";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "projects");
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -162,7 +164,7 @@ export function getProject(slug: string) {
   return getAllProjects().find((project) => project.slug === slug);
 }
 
-export function toCard(project: Project): ProjectCardData {
+export function toCard(project: Project): BilingualCard {
   return {
     title: project.title,
     slug: project.slug,
@@ -171,6 +173,7 @@ export function toCard(project: Project): ProjectCardData {
     cover: project.cover,
     tags: project.tags,
     summary: project.summary,
+    summaryEn: projectEn[project.slug]?.summary ?? project.summary,
     featured: project.featured,
   };
 }

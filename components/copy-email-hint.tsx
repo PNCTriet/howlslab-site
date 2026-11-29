@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 import { site } from "@/lib/site";
 
 function isTypingTarget(target: EventTarget | null) {
@@ -28,14 +29,15 @@ async function copyEmail() {
 }
 
 export function CopyEmailHint() {
-  const [toast, setToast] = useState<string | null>(null);
+  const { ui } = useLanguage();
+  const [toast, setToast] = useState<"ok" | "fail" | null>(null);
 
   const copy = useCallback(async () => {
     try {
       await copyEmail();
-      setToast("Đã chép email");
+      setToast("ok");
     } catch {
-      setToast("Không chép được");
+      setToast("fail");
     }
   }, []);
 
@@ -60,23 +62,23 @@ export function CopyEmailHint() {
 
   return (
     <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[15px] text-ink-secondary">
-      <span>Nhấn</span>
+      <span>{ui.press}</span>
       <button
         type="button"
         className="keycap"
         aria-keyshortcuts="C"
-        aria-label="Chép email"
+        aria-label={ui.copyEmail}
         onClick={() => void copy()}
       >
         C
       </button>
-      <span>để copy email</span>
+      <span>{ui.toCopy}</span>
       <span className="sr-only" role="status" aria-live="polite">
-        {toast ?? ""}
+        {toast === "ok" ? ui.copied : toast === "fail" ? ui.copyFailed : ""}
       </span>
       {toast ? (
         <span className="email-toast" aria-hidden="true">
-          {toast}
+          {toast === "ok" ? ui.copied : ui.copyFailed}
         </span>
       ) : null}
     </p>

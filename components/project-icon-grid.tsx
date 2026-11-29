@@ -1,11 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { coverAlt } from "@/lib/site";
+import { useLanguage } from "@/components/language-provider";
 import type { Project } from "@/lib/types";
 
 function previews(project: Project) {
   const items = [
-    { src: project.cover, alt: coverAlt(project.title) },
+    { src: project.cover, alt: project.title },
     ...project.gallery.map((image) => ({ src: image.src, alt: image.alt })),
   ];
   const seen = new Set<string>();
@@ -20,6 +22,7 @@ function previews(project: Project) {
 }
 
 export function ProjectIconGrid({ projects }: { projects: Project[] }) {
+  const { ui } = useLanguage();
   const tiles = [
     ...projects.filter((project) => project.status === "live"),
     ...projects.filter((project) => project.status === "outdated"),
@@ -36,13 +39,13 @@ export function ProjectIconGrid({ projects }: { projects: Project[] }) {
               href={`/projects/${project.slug}`}
               data-slug={project.slug}
               data-count={shots.length}
-              aria-label={outdated ? `${project.title}, đã cũ` : project.title}
+              aria-label={outdated ? `${project.title}, ${ui.earlierMark}` : project.title}
               className={outdated ? "app-tile is-outdated" : "app-tile"}
             >
               <span className="preview-fan" aria-hidden="true">
                 {shots.map((shot) => (
                   <span key={shot.src} className="preview-card">
-                    <Image src={shot.src} alt="" fill sizes="112px" unoptimized className="object-cover" />
+                    <Image src={shot.src} alt="" fill sizes="112px" unoptimized className="object-contain" />
                   </span>
                 ))}
               </span>
@@ -50,7 +53,7 @@ export function ProjectIconGrid({ projects }: { projects: Project[] }) {
                 <Image src={project.icon} alt="" width={72} height={72} unoptimized />
               </span>
               <span className="app-label">{project.title}</span>
-              {outdated ? <span className="old-mark">Đã cũ</span> : null}
+              {outdated ? <span className="old-mark">{ui.earlierMark}</span> : null}
             </Link>
           </li>
         );

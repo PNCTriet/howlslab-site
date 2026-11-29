@@ -13,7 +13,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "HOWL LAB — Những sản phẩm đã làm ra";
+const title = "HOWL LAB — Products we have shipped";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

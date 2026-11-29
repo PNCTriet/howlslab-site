@@ -1,9 +1,9 @@
 export const site = {
   name: "HOWL LAB",
   url: "https://howlslab.com",
-  locale: "vi_VN",
+  locale: "en_US",
   description:
-    "HOWL LAB là studio sản phẩm nhỏ tại Việt Nam. Những sản phẩm đã làm ra — đang chạy, hoặc đã khép một vòng đời.",
+    "HOWL LAB is a small product studio in Vietnam. Products we have shipped — live, or from an earlier round.",
   /**
    * Inbox that actually receives mail.
    * The contact form never posts to a server — it only opens a mailto draft.
@@ -17,12 +17,13 @@ export function contactHref(slug?: string) {
   return `/contact?project=${encodeURIComponent(slug)}`;
 }
 
-export function coverAlt(title: string) {
-  return `Minh hoạ trừu tượng cho ${title}. Chưa phải ảnh chụp sản phẩm.`;
+export function coverAlt(title: string, lang: "en" | "vi" = "en") {
+  return lang === "vi" ? `Màn hình ${title}` : `${title} screen`;
 }
 
-export function statusLabel(status: "live" | "outdated") {
-  return status === "live" ? "Đang chạy" : "Đã cũ";
+export function statusLabel(status: "live" | "outdated", lang: "en" | "vi" = "en") {
+  if (lang === "vi") return status === "live" ? "Đang chạy" : "Đã cũ";
+  return status === "live" ? "Live" : "Earlier";
 }
 
 export function hasLiveDemo(project: { status: "live" | "outdated"; demoUrl?: string }) {

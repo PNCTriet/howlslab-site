@@ -1,6 +1,5 @@
-import { FittingHome } from "@/components/fitting-home";
-import "@/components/home-proposal/proposal.css";
+import { PortfolioHome } from "@/components/portfolio-home";
 
 export default function HomePage() {
-  return <FittingHome />;
+  return <PortfolioHome />;
 }

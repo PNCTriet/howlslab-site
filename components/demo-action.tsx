@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { AppleButton } from "@/components/apple-button";
+import { useLanguage } from "@/components/language-provider";
 import { TextLink } from "@/components/text-link";
 import { contactHref, hasLiveDemo } from "@/lib/site";
 import type { ProjectCardData } from "@/lib/types";
@@ -13,11 +16,16 @@ export function DemoAction({
   project: DemoProject;
   prominent?: boolean;
 }) {
+  const { ui } = useLanguage();
+
   if (hasLiveDemo(project) && project.demoUrl) {
     const quiet = (
       <>
-        Xem thử
-        <span className="sr-only"> {project.title}, mở trong tab mới</span>
+        {ui.tryIt}
+        <span className="sr-only">
+          {" "}
+          {project.title}, {ui.trySr}
+        </span>
       </>
     );
     if (prominent) {
@@ -40,10 +48,10 @@ export function DemoAction({
   if (prominent) {
     return (
       <AppleButton nativeButton={false} render={<Link href={contactHref(project.slug)} />}>
-        Yêu cầu demo
+        {ui.requestDemo}
       </AppleButton>
     );
   }
 
-  return <TextLink href={contactHref(project.slug)}>Yêu cầu demo</TextLink>;
+  return <TextLink href={contactHref(project.slug)}>{ui.requestDemo}</TextLink>;
 }

@@ -52,13 +52,13 @@ Nút:
 3. Điền frontmatter. `slug` phải là `ten-du-an`.
 4. `npm run build` — file sai schema hoặc thiếu ảnh sẽ fail lúc build.
 
-Ảnh minh hoạ hiện tại được tạo bằng:
+Ảnh màn hình sản phẩm hiện tại là SVG giao diện sáng, tỷ lệ 1600×1000, vẽ bằng:
 
 ```bash
 npm run placeholders
 ```
 
-Script ghi đè SVG trong `public/projects/`. Đừng chạy lại sau khi đã thay bằng ảnh thật.
+Script chỉ ghi `cover.svg` và `01.svg`–`03.svg`. Nó không đụng `icon.svg`. Đừng chạy lại sau khi đã thay bằng ảnh chụp thật.
 
 ## Liên hệ
 

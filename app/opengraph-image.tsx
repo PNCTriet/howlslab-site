@@ -21,14 +21,15 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 28, color: "#6e6e73" }}>howlslab.com</div>
         <div
           style={{
-            fontSize: 92,
+            fontSize: 72,
             fontWeight: 600,
             color: "#1d1d1f",
             letterSpacing: -2,
             marginTop: 12,
+            lineHeight: 1.05,
           }}
         >
-          HOWL LAB
+          Products we have shipped.
         </div>
       </div>
     ),

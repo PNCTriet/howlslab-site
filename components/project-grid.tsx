@@ -1,36 +1,40 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";
+import { fill } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
-import type { ProjectCardData } from "@/lib/types";
+import type { BilingualCard } from "@/lib/project-view";
 
-const FILTERS = [
-  { id: "all", label: "Tất cả" },
-  { id: "live", label: "Đang chạy" },
-  { id: "outdated", label: "Đã cũ" },
-] as const;
+const FILTER_IDS = ["all", "live", "outdated"] as const;
 
-type FilterId = (typeof FILTERS)[number]["id"];
+type FilterId = (typeof FILTER_IDS)[number];
 
-export function ProjectGrid({ projects }: { projects: ProjectCardData[] }) {
+export function ProjectGrid({ projects }: { projects: BilingualCard[] }) {
+  const { ui } = useLanguage();
+  const filters = [
+    { id: "all" as const, label: ui.filterAll },
+    { id: "live" as const, label: ui.filterLive },
+    { id: "outdated" as const, label: ui.filterEarlier },
+  ];
   const [filter, setFilter] = useState<FilterId>("all");
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const visible =
     filter === "all" ? projects : projects.filter((project) => project.status === filter);
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    const index = FILTERS.findIndex((item) => item.id === filter);
+    const index = filters.findIndex((item) => item.id === filter);
     let next = index;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      next = (index + 1) % FILTERS.length;
+      next = (index + 1) % filters.length;
     } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      next = (index - 1 + FILTERS.length) % FILTERS.length;
+      next = (index - 1 + filters.length) % filters.length;
     } else {
       return;
     }
     event.preventDefault();
-    setFilter(FILTERS[next].id);
+    setFilter(filters[next].id);
     buttons.current[next]?.focus();
   }
 
@@ -43,19 +47,19 @@ export function ProjectGrid({ projects }: { projects: ProjectCardData[] }) {
               id="all-projects-heading"
               className="text-[32px] font-semibold tracking-[-0.02em] text-foreground md:text-[40px]"
             >
-              Tất cả dự án
+              {ui.allProjects}
             </h2>
             <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.47] text-ink-secondary">
-              Lọc theo trạng thái. Dự án đã cũ, hoặc chưa có link public, mở bằng yêu cầu demo.
+              {ui.allProjectsBody}
             </p>
           </div>
           <div
             role="radiogroup"
-            aria-label="Lọc theo trạng thái"
+            aria-label={ui.filterLabel}
             className="inline-flex w-full rounded-full bg-black/[0.05] p-1 dark:bg-white/10 md:w-auto"
             onKeyDown={onKeyDown}
           >
-            {FILTERS.map((item, index) => {
+            {filters.map((item, index) => {
               const selected = filter === item.id;
               return (
                 <button
@@ -82,10 +86,10 @@ export function ProjectGrid({ projects }: { projects: ProjectCardData[] }) {
           </div>
         </div>
         <p aria-live="polite" className="mt-6 text-[12px] text-muted-foreground">
-          {visible.length} dự án
+          {visible.length === 1 ? ui.countOne : fill(ui.countMany, { n: String(visible.length) })}
         </p>
         {visible.length === 0 ? (
-          <p className="mt-8 text-[17px] text-ink-secondary">Chưa có dự án trong nhóm này.</p>
+          <p className="mt-8 text-[17px] text-ink-secondary">{ui.emptyFilter}</p>
         ) : (
           <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((project) => (

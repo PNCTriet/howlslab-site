@@ -1,5 +1,7 @@
+"use client";
+
+import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
-import { statusLabel } from "@/lib/site";
 import type { ProjectStatus } from "@/lib/types";
 
 export function StatusLabel({
@@ -9,6 +11,9 @@ export function StatusLabel({
   status: ProjectStatus;
   className?: string;
 }) {
+  const { ui } = useLanguage();
+  const label = status === "live" ? ui.statLive : ui.statEarlier;
+
   return (
     <span
       className={cn(
@@ -26,7 +31,7 @@ export function StatusLabel({
         )}
         aria-hidden="true"
       />
-      {statusLabel(status)}
+      {label}
     </span>
   );
 }

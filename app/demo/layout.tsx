@@ -23,7 +23,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
               {link.label}
             </Link>
           ))}
-          <Link href="/" className="text-muted-foreground hover:text-foreground hover:underline sm:ml-auto">
+          <Link href="/fitting-lab" className="text-muted-foreground hover:text-foreground hover:underline sm:ml-auto">
             Fitting Lab
           </Link>
         </div>

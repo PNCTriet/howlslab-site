@@ -9,10 +9,10 @@ const linkClass =
 export function NavLinks() {
   const { t } = useLanguage();
   const links = [
-    { href: "/#product", label: t.navProduct },
-    { href: "/#targets", label: t.navTargets },
-    { href: "/#work", label: t.navWork },
-    { href: "/#contact", label: t.navContact },
+    { href: "/fitting-lab#product", label: t.navProduct },
+    { href: "/fitting-lab#targets", label: t.navTargets },
+    { href: "/fitting-lab#work", label: t.navWork },
+    { href: "/fitting-lab#contact", label: t.navContact },
   ];
 
   return (

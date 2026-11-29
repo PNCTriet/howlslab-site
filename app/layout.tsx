@@ -13,25 +13,23 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Fitting Lab by HOWLSLAB – AI virtual try-on for fashion brands";
-const description =
-  "Fitting Lab is AI virtual try-on for fashion brands. Howls Lab builds brand demo rooms, shareable links, lead tracking, and the AI layer around try-on.";
+const title = "HOWL LAB — Những sản phẩm đã làm ra";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: "%s — HOWLSLAB",
+    template: "%s — HOWL LAB",
   },
-  description,
-  applicationName: "HOWLSLAB",
+  description: site.description,
+  applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: "HOWLSLAB",
+    locale: site.locale,
+    siteName: site.name,
     title,
-    description,
+    description: site.description,
     url: site.url,
   },
 };

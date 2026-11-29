@@ -20,12 +20,12 @@ export function SiteFooter() {
         <nav aria-label={t.footerNav}>
           <ul className="space-y-2 text-[13px]">
             <li>
-              <Link href="/#product" className="text-link hover:underline">
+              <Link href="/fitting-lab#product" className="text-link hover:underline">
                 {t.navProduct}
               </Link>
             </li>
             <li>
-              <Link href="/#work" className="text-link hover:underline">
+              <Link href="/fitting-lab#work" className="text-link hover:underline">
                 {t.navWork}
               </Link>
             </li>
